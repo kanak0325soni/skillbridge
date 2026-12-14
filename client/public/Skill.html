@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkillBridge – Peer-to-peer skill exchange for students</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f7f7fc;color:#1b1b3a}
+.card{background:#fff;border:1px solid #e8e8f5;border-radius:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.p{background:#4f46e5;color:#fff}.p:hover{background:#4338ca}
+.g{background:#fff;border:1px solid #dcdcf0}.g:hover{background:#f0f0fb}
+.inp{width:100%;border:1px solid #dcdcf0;border-radius:10px;padding:9px 12px;font-size:14px;background:#fff}
+.inp:focus,.btn:focus-visible{outline:2px solid #6366f1;outline-offset:1px}
+.nav a{display:flex;gap:10px;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:500;color:#55557a}
+.nav a:hover{background:#eeeefa}.nav a.on{background:#e8e6ff;color:#4338ca;font-weight:700}
+.bar{background:linear-gradient(#818cf8,#4f46e5);border-radius:6px 6px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<style>
+:root[data-theme=dark]{--bg:#0B1020;--bg2:#111A2E;--card:#17233B;--tx:#F8FAFC;--mut:#94A3B8;--bd:#263759;color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f6fd;--bg2:#fff;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e5f5;color-scheme:light}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(40% 35% at 15% 10%,rgba(99,102,241,.28),transparent),radial-gradient(35% 30% at 85% 20%,rgba(56,189,248,.18),transparent),radial-gradient(40% 40% at 60% 95%,rgba(167,139,250,.2),transparent);animation:drift 18s ease-in-out infinite alternate}
+.bg-white{background:var(--bg2)}
+.card{background:var(--card);border:1px solid var(--bd);box-shadow:0 8px 24px -14px rgba(8,12,40,.4)}
+.hov{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(var(--bd),var(--bd)) border-box;transition:transform .25s,box-shadow .25s}
+.hov:hover{transform:translateY(-4px) scale(1.015);background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#6366F1,#38BDF8,#A78BFA) border-box;box-shadow:0 14px 34px -10px rgba(99,102,241,.55)}
+.p{background:linear-gradient(135deg,#6366F1,#8b5cf6);box-shadow:0 6px 18px -6px rgba(99,102,241,.7)}
+.p:hover{background:linear-gradient(135deg,#5457e8,#7c4ff0);transform:translateY(-1px)}
+.glow{animation:pulse 2.6s infinite}
+.g{background:var(--card);border:1px solid var(--bd);color:var(--tx)}
+.g:hover{background:var(--bg2)}
+.inp{background:var(--bg2);border-color:var(--bd);color:var(--tx)}
+.nav a{position:relative;color:var(--mut)}
+.nav a:hover{background:rgba(99,102,241,.12)}
+.nav a.on{background:rgba(99,102,241,.18);color:#818cf8}
+.nav a.on::before{content:'';position:absolute;left:-6px;top:20%;bottom:20%;width:3px;border-radius:3px;background:linear-gradient(#6366F1,#38BDF8);animation:in .3s}
+.nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.nav a:hover svg{transform:scale(1.15)}
+.grad{background:linear-gradient(90deg,#6366F1,#38BDF8,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rise{animation:in .7s both}
+.float{animation:fl 6s ease-in-out infinite}
+.chip{position:absolute;z-index:2;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#6366F1,#A78BFA);animation:fl 5s ease-in-out infinite;box-shadow:0 8px 20px -6px rgba(99,102,241,.7)}
+.c2{animation-delay:-2s;background:linear-gradient(135deg,#38BDF8,#6366F1)}
+.c3{animation-delay:-3.5s}
+.anim{animation:in .35s both}
+.anim .card{animation:in .45s both}
+.sk{border-radius:14px;background:linear-gradient(90deg,var(--card),var(--bd),var(--card));background-size:200% 100%;animation:sh 1.1s infinite}
+.pb{height:8px;border-radius:9px;background:var(--bd);overflow:hidden}
+.pb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#6366F1,#38BDF8);transform-origin:left;animation:sx 1s both}
+#modal .backdrop{animation:fi .2s both}
+#modal .modal{animation:pop .25s both}
+#modal.out{opacity:0;transition:opacity .15s}
+#toast{background:#6366F1}
+#toast:not(.hidden){animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes fi{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}}
+@keyframes sx{from{transform:scaleX(0)}}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@keyframes drift{to{transform:translate3d(0,-3%,0) scale(1.08)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(99,102,241,.5)}100%{box-shadow:0 0 0 12px rgba(99,102,241,0)}}
+[data-theme=dark] .bg-slate-50{background:var(--bg2)}
+[data-theme=dark] .bg-slate-100{background:#26355a}
+[data-theme=dark] :is(.bg-indigo-50,.bg-purple-50,.bg-amber-50,.bg-blue-50,.bg-green-50,.bg-gray-50){background:rgba(129,140,248,.16)}
+[data-theme=dark] :is(.text-indigo-700,.text-indigo-600,.text-blue-700){color:#a5b4fc}
+[data-theme=dark] .text-purple-700{color:#c4b5fd}
+[data-theme=dark] .text-amber-700{color:#fcd34d}
+[data-theme=dark] :is(.text-green-700,.text-green-600){color:#34D399}
+[data-theme=dark] .text-gray-700{color:#cbd5e1}
+[data-theme=dark] .text-rose-600{color:#fb7185}
+[data-theme=dark] :is(.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700){color:var(--mut)}
+.border-b,.border-t,.border-r,.divide-y>*{border-color:var(--bd)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-indigo-950 text-white text-sm px-4 py-2 rounded-lg hidden z-50"></div>
+
+<script>
+const CAT={
+  Programming:['Python','Java','DSA','C++'],
+  'AI/ML':['Machine Learning','Prompt Engineering','Data Science'],
+  'Web Development':['React','HTML & CSS','Node.js'],
+  Design:['UI/UX','Figma','Graphic Design'],
+  Communication:['Public Speaking','English Fluency'],
+  Marketing:['SEO','Social Media'],
+  Business:['Startup Basics','Excel'],
+  'Creative Skills':['Video Editing','Photography','Music']
+};
+
+const ALL=Object.values(CAT).flat();
+const catOf=s=>Object.keys(CAT).find(c=>CAT[c].includes(s));
+
+const S={
+  auth:false,
+  credits:5,
+  me:{
+    id:0,
+    name:'Aditya',
+    college:'Delhi Technological University',
+    course:'B.Tech CSE',
+    year:'2nd',
+    bio:'Builds web apps, wants to get better at design.',
+    teach:['Python','React'],
+    learn:['UI/UX','Video Editing'],
+    level:'Intermediate',
+    avail:'Weekends'
+  },
+  st:[
+    {id:1,name:'Priya Sharma',college:'IIT Delhi',course:'B.Des',year:'3rd',teach:['UI/UX','Figma'],learn:['Python','React'],level:'Advanced',avail:'Evenings',rating:4.9,bio:'Product designer in the making.'},
+    {id:2,name:'Rohan Mehta',college:'NSUT',course:'B.Tech IT',year:'2nd',teach:['Video Editing','Photography'],learn:['DSA','Python'],level:'Intermediate',avail:'Weekends',rating:4.7,bio:'Runs the college film club.'},
+    {id:3,name:'Ananya Iyer',college:'Christ University',course:'BBA',year:'3rd',teach:['SEO','Social Media','Public Speaking'],learn:['Excel','Data Science'],level:'Advanced',avail:'Weekdays',rating:4.8,bio:'Marketing intern, debate captain.'},
+    {id:4,name:'Kabir Singh',college:'BITS Pilani',course:'B.E. CS',year:'4th',teach:['Machine Learning','DSA'],learn:['UI/UX','Startup Basics'],level:'Advanced',avail:'Evenings',rating:4.6,bio:'Kaggle regular, working on a startup idea.'},
+    {id:5,name:'Sneha Reddy',college:'VIT Vellore',course:'B.Tech ECE',year:'1st',teach:['Music','English Fluency'],learn:['HTML & CSS','Python'],level:'Beginner',avail:'Weekends',rating:4.5,bio:'Plays guitar, loves languages.'}
+  ],
+  se:[
+    {id:1,w:1,role:'learn',skill:'UI/UX',date:'2026-12-14 17:00',st:'Accepted'},
+    {id:2,w:2,role:'teach',skill:'Python',date:'2026-12-15 11:00',st:'Pending'},
+    {id:3,w:3,role:'learn',skill:'Public Speaking',date:'2026-11-30 18:00',st:'Completed',rate:5},
+    {id:4,w:5,role:'teach',skill:'React',date:'2026-11-25 16:00',st:'Completed',rate:5}
+  ],
+  tx:[
+    {d:'Nov 25',t:'Taught React to Sneha',a:1},
+    {d:'Nov 30',t:'Learned Public Speaking from Ananya',a:-1},
+    {d:'Nov 1',t:'Welcome bonus',a:5}
+  ],
+  msg:{
+    1:[
+      {m:0,t:'Hi Aditya! Happy to cover Figma basics first.'},
+      {m:1,t:'Great, Sunday 5 PM works for me.'}
+    ],
+    2:[
+      {m:0,t:'Can you teach me Python loops and functions?'}
+    ]
+  },
+  nt:[
+    {t:'Rohan requested a Python session',u:1},
+    {t:'Priya accepted your UI/UX request',u:1},
+    {t:'You earned 1 credit for teaching React',u:0}
+  ],
+  cur:1
+};
+
+const $=(s,r=document)=>r.querySelector(s);
+const sid=id=>S.st.find(x=>x.id==id);
+const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
+
+const av=(n,z=40)=>`<div class="shrink-0 rounded-full text-white font-bold grid place-items-center" style="width:${z}px;height:${z}px;font-size:${z/2.8}px;background:linear-gradient(135deg,#6366f1,#a855f7)">${ini(n)}</div>`;
+
+const bd=(t,c='indigo')=>`<span class="text-xs px-2 py-0.5 rounded-full bg-${c}-50 text-${c}-700 font-medium">${t}</span>`;
+
+const stc={Pending:'amber',Accepted:'blue',Completed:'green',Cancelled:'gray'};
+
+const match=s=>Math.min(99,30+s.teach.filter(x=>S.me.learn.includes(x)).length*35+s.learn.filter(x=>S.me.teach.includes(x)).length*30);
+
+const toast=m=>{
+  const t=$('#toast');
+  t.textContent=m;
+  t.classList.remove('hidden');
+  clearTimeout(toast.i);
+  toast.i=setTimeout(()=>t.classList.add('hidden'),2200);
+};
+
+const nav=[
+  ['dashboard','Dashboard'],
+  ['explore','Explore skills'],
+  ['partners','Find partners'],
+  ['myskills','My skills'],
+  ['requests','Requests'],
+  ['sessions','Sessions'],
+  ['messages','Messages'],
+  ['wallet','Wallet'],
+  ['notifications','Notifications'],
+  ['settings','Settings']
+];
+
+const P={
+  dashboard:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  explore:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  partners:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  myskills:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/>',
+  requests:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
+  sessions:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  messages:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  notifications:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/>'
+};
+
+const IC=Object.fromEntries(Object.entries(P).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" aria-hidden="true">${v}</svg>`]));
+
+const CI={
+  Programming:'💻',
+  'AI/ML':'🧠',
+  'Web Development':'🌐',
+  Design:'🎨',
+  Communication:'🎤',
+  Marketing:'📣',
+  Business:'💼',
+  'Creative Skills':'🎬'
+};
+
+const SK='<div class="sk h-8 w-48 mb-5"></div><div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">'+'<div class="sk h-20"></div>'.repeat(4)+'</div><div class="sk h-48"></div>';
+
+function count(){
+  document.querySelectorAll('[data-n]').forEach(e=>{
+    const n=+e.dataset.n,t0=performance.now();
+    (function f(t){
+      const p=Math.min(1,(t-t0)/1200);
+      e.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+(e.dataset.s||'');
+      if(p<1)requestAnimationFrame(f);
+    })(t0);
+  });
+}
+
+function theme(){
+  const t=document.documentElement.dataset.theme=='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('sbtheme',t)}catch(e){}
+}
+
+function openM(id){
+  const s=sid(id);
+  const sk=s.teach.find(x=>S.me.learn.includes(x))||s.teach[0];
+  const m=document.createElement('div');
+  m.id='modal';
+  m.className='fixed inset-0 z-40 grid place-items-center p-4';
+  m.innerHTML=`<div class="absolute inset-0 bg-black/60 backdrop" data-act="cm"></div>
+  <div class="card modal relative p-6 w-full max-w-md">
+    <div class="flex gap-3 items-center mb-4">
+      ${av(s.name,48)}
+      <div><b>Book ${sk}</b><div class="text-sm text-slate-500">with ${s.name} · ★ ${s.rating}</div></div>
+    </div>
+    <label class="text-sm font-medium">Pick a time
+      <select id="bd" class="inp mt-1">
+        ${['2026-12-20 17:00','2026-12-21 11:00','2026-12-22 18:30'].map(x=>`<option>${x}</option>`).join('')}
+      </select>
+    </label>
+    <p class="text-xs text-slate-500 mt-3">Costs 1 credit, charged only after the session is completed.</p>
+    <div class="flex gap-2 justify-end mt-5">
+      <button class="btn g" data-act="cm">Cancel</button>
+      <button class="btn p" data-act="bk" data-id="${id}">Send learning request</button>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+}
+
+function closeM(){
+  const m=$('#modal');
+  if(m){
+    m.id='';
+    m.classList.add('out');
+    setTimeout(()=>m.remove(),160);
+  }
+}
+
+const unread=()=>S.nt.filter(n=>n.u).length;
+
+const pcard=s=>`<div class="card hov p-4 flex flex-col gap-3">
+  <div class="flex gap-3 items-center">
+    ${av(s.name,44)}
+    <div class="min-w-0">
+      <a href="#/profile/${s.id}" class="font-bold hover:text-indigo-600 block truncate">${s.name}</a>
+      <div class="text-xs text-slate-500 truncate">${s.course}, ${s.college}</div>
+    </div>
+    <div class="ml-auto text-right">
+      <div class="text-sm font-bold text-indigo-600">${match(s)}%</div>
+      <div class="text-[11px] text-slate-400">match</div>
+    </div>
+  </div>
+  <div class="flex flex-wrap gap-1 items-center">
+    <span class="text-xs text-slate-500">Teaches</span>
+    ${s.teach.map(x=>bd(x)).join('')}
+  </div>
+  <div class="flex flex-wrap gap-1 items-center">
+    <span class="text-xs text-slate-500">Wants</span>
+    ${s.learn.map(x=>bd(x,'purple')).join('')}
+  </div>
+  <div class="flex items-center justify-between text-xs text-slate-500">
+    <span>★ ${s.rating} · ${s.level} · ${s.avail}</span>
+    <button class="btn p" data-act="req" data-id="${s.id}">Request session</button>
+  </div>
+</div>`;
+
+const head=(t,s)=>`<div class="mb-5"><h1 class="text-2xl font-extrabold tracking-tight">${t}</h1><p class="text-slate-500 text-sm">${s||''}</p></div>`;
+
+const empty=(t,l,h)=>`<div class="card p-10 text-center">
+  <div class="text-4xl mb-2 float">✨</div>
+  <p class="text-slate-500 mb-3">${t}</p>
+  ${l?`<a href="#/${h}" class="btn p">${l}</a>`:''}
+</div>`;
+
+const mine=()=>S.se.filter(x=>x.role=='learn'&&x.st!='Completed'&&x.st!='Cancelled').length;
+
+const V={
+
+landing:()=>`<header class="max-w-6xl mx-auto flex items-center justify-between p-5">
+  <b class="text-xl grad">SkillBridge</b>
+  <div class="flex gap-2">
+    <button data-act="theme" class="btn g" aria-label="Toggle theme">◐</button>
+    <a href="#/login" class="btn g">Log in</a>
+    <a href="#/signup" class="btn p">Join free</a>
+  </div>
+</header>
+
+<section class="max-w-6xl mx-auto px-5 pt-14 pb-16 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] rise">
+      <span class="grad">Your Skills.</span> Your Community. Your Growth.
+    </h1>
+    <p class="mt-5 text-lg text-slate-600 max-w-md rise" style="animation-delay:.15s">
+      Exchange knowledge, discover opportunities, and grow together — without spending money.
+    </p>
+    <div class="mt-7 flex gap-3 flex-wrap rise" style="animation-delay:.3s">
+      <button data-act="sc" data-to="cats" class="btn g !py-3 !px-6">Explore Skills</button>
+      <a href="#/signup" class="btn p glow !py-3 !px-6">Join SkillBridge</a>
+    </div>
+  </div>
+  <div class="card float relative p-5 space-y-3">
+    <span class="chip" style="top:-16px;left:-8px">Python</span>
+    <span class="chip c2" style="bottom:-14px;right:10px">UI/UX</span>
+    <span class="chip c3" style="top:42%;right:-16px">Video Editing</span>
+    <div class="text-sm font-bold">Today's matches for you</div>
+    ${S.st.slice(0,3).map(s=>`<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50">
+      ${av(s.name)}
+      <div class="text-sm min-w-0"><b>${s.name}</b><div class="text-slate-500 truncate">teaches ${s.teach.join(', ')}</div></div>
+      <b class="ml-auto text-indigo-600">${match(s)}%</b>
+    </div>`).join('')}
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-5 pb-16 grid md:grid-cols-3 gap-4">
+  ${[
+    ['Teach what you know','List your skills. Every completed session earns you a credit.'],
+    ['Learn what you want','Spend credits on sessions with students who know it well.'],
+    ['Verified by both sides','Credits move only after the session is marked completed and rated.']
+  ].map(a=>`<div class="card hov p-5"><h3 class="font-bold mb-1">${a[0]}</h3><p class="text-sm text-slate-600">${a[1]}</p></div>`).join('')}
+</section>
+
+<section class="max-w-6xl mx-auto px-5 pb-16 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+  ${[[12000,'+','Students exchanging skills'],[150,'+','Colleges across India'],[48000,'','Credits earned'],[4.8,'','Average session rating']].map(a=>`<div class="card p-5">
+    <div class="text-3xl font-extrabold grad" ${a[0]>10?`data-n="${a[0]}" data-s="${a[1]}"`:''}>${a[0]}</div>
+    <div class="text-xs text-slate-500 mt-1">${a[2]}</div>
+  </div>`).join('')}
+</section>
+
+<section id="cats" class="max-w-6xl mx-auto px-5 pb-16">
+  <h2 class="font-bold text-xl mb-4">Eight categories to explore</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    ${Object.keys(CAT).map(c=>`<a href="#/signup" class="card hov p-4 text-sm font-semibold flex items-center gap-2"><span class="text-xl">${CI[c]}</span>${c}</a>`).join('')}
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-5 pb-16">
+  <h2 class="font-bold text-xl mb-4">What students say</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    ${[
+      ['I learned Figma in two weekends and taught Python in return.','Priya S., IIT Delhi'],
+      ['Finally a place where my editing skills are worth something.','Rohan M., NSUT'],
+      ['Best way I found study partners outside my own college.','Ananya I., Christ University']
+    ].map(a=>`<div class="card hov p-5"><p class="text-sm">“${a[0]}”</p><p class="text-xs text-slate-500 mt-3">${a[1]}</p></div>`).join('')}
+  </div>
+</section>
+
+<footer class="border-t py-8 text-center text-sm text-slate-500">
+  <b class="grad">SkillBridge</b>
+  <div class="mt-1 text-xs">Learn something. Teach something. Grow together. Free for every student.</div>
+</footer>`,
+
+login:()=>auth('Welcome back','Log in'),
+signup:()=>auth('Create your account','Sign up',1),
+
+dashboard:()=>{
+  const done=S.se.filter(x=>x.st=='Completed');
+  const earn=S.tx.filter(t=>t.a>0&&t.t!='Welcome bonus').length;
+  const sp=S.tx.filter(t=>t.a<0).length;
+  const up=S.se.filter(x=>x.st=='Accepted'||x.st=='Pending');
+  const wk=[2,3,1,4,2,5,3],mx=5;
+
+  return head(`Hi ${S.me.name}`,'Here is your learning activity.')+
+  `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+    ${[['Credits',S.credits],['Skills offered',S.me.teach.length],['Sessions completed',done.length],['Skills learned',done.filter(x=>x.role=='learn').length]].map(a=>`<div class="card hov p-4">
+      <div class="text-2xl font-extrabold grad"><span data-n="${a[1]}">${a[1]}</span></div>
+      <div class="text-xs text-slate-500">${a[0]}</div>
+    </div>`).join('')}
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-4">
+    <div class="card p-5 lg:col-span-2">
+      <div class="font-bold mb-1">Learning activity, last 7 days</div>
+      <div class="text-xs text-slate-500 mb-3">Credits earned ${earn} · spent ${sp}</div>
+      <div class="flex items-end gap-3 h-36">
+        ${wk.map((v,i)=>`<div class="flex-1 flex flex-col items-center justify-end h-full gap-1">
+          <div class="bar w-full" style="height:${v/mx*100}%"></div>
+          <span class="text-[11px] text-slate-400">${'MTWTFSS'[i]}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card p-5">
+      <div class="font-bold mb-3">Upcoming sessions</div>
+      ${up.length?up.map(x=>`<div class="flex gap-3 items-center mb-3">
+        ${av(sid(x.w).name,34)}
+        <div class="text-sm"><b>${x.skill}</b><div class="text-xs text-slate-500">${x.date}</div></div>
+        ${bd(x.st,stc[x.st])}
+      </div>`).join(''):'<p class="text-sm text-slate-500">Nothing scheduled.</p>'}
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-4 mt-5">
+    <div class="card p-5 lg:col-span-2">
+      <div class="font-bold mb-3">Learning progress</div>
+      ${S.me.learn.map(s=>{
+        const p=Math.min(100,15+done.filter(x=>x.skill==s).length*45);
+        return `<div class="mb-3">
+          <div class="flex justify-between text-sm mb-1"><span>${s}</span><span class="text-slate-500">${p}%</span></div>
+          <div class="pb"><i style="width:${p}%"></i></div>
+        </div>`;
+      }).join('')||'<p class="text-sm text-slate-500">Add a skill you want to learn to track progress.</p>'}
+    </div>
+    <div class="card p-5">
+      <div class="font-bold mb-3">Quick actions</div>
+      <div class="grid gap-2">
+        <a href="#/partners" class="btn p">Find a partner</a>
+        <a href="#/myskills" class="btn g">Add a skill</a>
+        <a href="#/messages" class="btn g">Open messages</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-5 mt-4">
+    <div class="font-bold mb-2">Recent activity</div>
+    ${S.nt.slice(0,4).map(n=>`<div class="text-sm py-1.5 text-slate-500">${n.t}</div>`).join('')}
+  </div>
+
+  <div class="mt-5">
+    <div class="font-bold mb-3">Recommended partners</div>
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+      ${[...S.st].sort((a,b)=>match(b)-match(a)).slice(0,3).map(pcard).join('')}
+    </div>
+  </div>`;
+},
+
+explore:()=>head('Explore skills','Browse by category, then find people who teach it.')+
+`<input id="q" class="inp mb-5 max-w-sm" placeholder="Search skills" value="${S.q||''}">`+
+Object.entries(CAT).map(([c,l])=>{
+  const f=l.filter(x=>x.toLowerCase().includes((S.q||'').toLowerCase()));
+  return f.length?`<div class="mb-5">
+    <h3 class="font-bold mb-2">${c}</h3>
+    <div class="flex flex-wrap gap-2">
+      ${f.map(x=>`<a href="#/partners/${encodeURIComponent(x)}" class="card px-4 py-2 text-sm hover:border-indigo-400">${x} <span class="text-slate-400">${S.st.filter(s=>s.teach.includes(x)).length}</span></a>`).join('')}
+    </div>
+  </div>`:'';
+}).join('')||empty('No skill matches that search. Try a shorter word.'),
+
+partners:(p)=>{
+  const sk=p&&decodeURIComponent(p),f=S.f||{};
+  let l=S.st.filter(s=>(!sk||s.teach.includes(sk))&&(!f.lv||s.level==f.lv)&&(!f.av||s.avail==f.av));
+  l.sort((a,b)=>match(b)-match(a));
+
+  return head('Find learning partners',sk?`Students who teach ${sk}`:'Sorted by how well your skills line up.')+
+  `<div class="flex flex-wrap gap-2 mb-5">
+    <select class="inp !w-auto" data-f="lv">
+      <option value="">Any level</option>
+      ${['Beginner','Intermediate','Advanced'].map(x=>`<option ${f.lv==x?'selected':''}>${x}</option>`).join('')}
+    </select>
+    <select class="inp !w-auto" data-f="av">
+      <option value="">Any availability</option>
+      ${['Weekdays','Evenings','Weekends'].map(x=>`<option ${f.av==x?'selected':''}>${x}</option>`).join('')}
+    </select>
+    ${sk?'<a href="#/partners" class="btn g">Clear skill</a>':''}
+  </div>`+
+  (l.length?`<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">${l.map(pcard).join('')}</div>`:empty('No students match these filters. Loosen a filter to see more.'));
+},
+
+profile:(id)=>{
+  const s=id==0||!id?S.me:sid(id);
+  const me=s===S.me;
+
+  return `<div class="card p-6 max-w-2xl">
+    <div class="flex gap-4 items-center">
+      ${av(s.name,64)}
+      <div>
+        <h1 class="text-xl font-extrabold">${s.name}</h1>
+        <div class="text-sm text-slate-500">${s.course}, ${s.year} year · ${s.college}</div>
+        ${me?'':`<div class="text-sm">★ ${s.rating} · ${match(s)}% match</div>`}
+      </div>
+    </div>
+    <p class="mt-4 text-slate-700">${s.bio}</p>
+    <div class="grid sm:grid-cols-2 gap-4 mt-4 text-sm">
+      <div><b>Teaches</b><div class="flex flex-wrap gap-1 mt-1">${s.teach.map(x=>bd(x)).join('')}</div></div>
+      <div><b>Wants to learn</b><div class="flex flex-wrap gap-1 mt-1">${s.learn.map(x=>bd(x,'purple')).join('')}</div></div>
+    </div>
+    <p class="text-sm text-slate-500 mt-4">${s.level} · Available ${s.avail.toLowerCase()}</p>
+    <p class="text-xs text-slate-400 mt-1">${me?'Others see your contact details only after you accept a session.':'Contact details unlock after a session is accepted.'}</p>
+    <div class="flex gap-2 mt-5">
+      ${me?'<a href="#/settings" class="btn g">Edit profile</a>':`
+        <button class="btn p" data-act="req" data-id="${s.id}">Request session</button>
+        <a href="#/messages/${s.id}" class="btn g">Message</a>
+        <button class="btn g" data-act="report" data-id="${s.id}">Report</button>`}
+    </div>
+  </div>`;
+},
+
+myskills:()=>head('My skills','Keep these current so the right people find you.')+
+['teach','learn'].map(k=>`<div class="card p-5 mb-4 max-w-2xl">
+  <div class="font-bold mb-3">${k=='teach'?'I can teach':'I want to learn'}</div>
+  <div class="flex flex-wrap gap-2 mb-3">
+    ${S.me[k].map(x=>`<span class="inline-flex items-center gap-1 text-sm px-3 py-1 rounded-full ${k=='teach'?'bg-indigo-50 text-indigo-700':'bg-purple-50 text-purple-700'}">${x}<button aria-label="Remove ${x}" data-act="rm" data-k="${k}" data-v="${x}">×</button></span>`).join('')||'<span class="text-sm text-slate-500">Nothing added yet.</span>'}
+  </div>
+  <div class="flex gap-2">
+    <select class="inp" id="add-${k}">
+      ${ALL.filter(x=>!S.me[k].includes(x)).map(x=>`<option>${x}</option>`).join('')}
+    </select>
+    <button class="btn p" data-act="add" data-k="${k}">Add skill</button>
+  </div>
+</div>`).join(''),
+
+requests:()=>{
+  const r=S.se.filter(x=>x.st=='Pending');
+  return head('Learning requests','Accept to schedule, or decline politely.')+
+  (r.length?`<div class="space-y-3 max-w-2xl">
+    ${r.map(x=>{
+      const w=sid(x.w);
+      return `<div class="card p-4 flex gap-3 items-center flex-wrap">
+        ${av(w.name)}
+        <div class="text-sm"><b>${w.name}</b> ${x.role=='teach'?'wants to learn':'will teach you'} <b>${x.skill}</b><div class="text-xs text-slate-500">${x.date}</div></div>
+        <div class="ml-auto flex gap-2">
+          ${x.role=='teach'?`<button class="btn p" data-act="acc" data-id="${x.id}">Accept</button><button class="btn g" data-act="rej" data-id="${x.id}">Decline</button>`:`<button class="btn g" data-act="rej" data-id="${x.id}">Cancel request</button>`}
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`:empty('No pending requests. Find a partner to start one.','Find partners','partners'));
+},
+
+sessions:()=>head('Sessions','Credits move only when a session is marked completed.')+
+(S.se.length?`<div class="space-y-3 max-w-2xl">
+  ${S.se.map(x=>{
+    const w=sid(x.w);
+    return `<div class="card p-4 flex gap-3 items-center flex-wrap">
+      ${av(w.name)}
+      <div class="text-sm"><b>${x.skill}</b> with ${w.name}<div class="text-xs text-slate-500">${x.role=='teach'?'You teach':'You learn'} · ${x.date}${x.rate?` · rated ${'★'.repeat(x.rate)}`:''}</div></div>
+      ${bd(x.st,stc[x.st])}
+      <div class="ml-auto flex gap-2 items-center">
+        ${x.st=='Accepted'?`<select class="inp !w-auto" id="r${x.id}">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select><button class="btn p" data-act="done" data-id="${x.id}">Mark completed</button>`:''}
+        ${x.st=='Accepted'||x.st=='Pending'?`<button class="btn g" data-act="rej" data-id="${x.id}">Cancel</button>`:''}
+      </div>
+    </div>`;
+  }).join('')}
+</div>`:empty('No sessions yet.','Find partners','partners')),
+
+messages:(id)=>{
+  const ids=[...new Set([...Object.keys(S.msg),...(id?[id]:[])])];
+  const c=id||ids[0];
+
+  return head('Messages')+(c?`<div class="card flex flex-col md:flex-row max-w-3xl overflow-hidden" style="min-height:380px">
+    <div class="md:w-52 border-b md:border-b-0 md:border-r p-2 flex md:block gap-1 overflow-x-auto">
+      ${ids.map(i=>`<a href="#/messages/${i}" class="flex gap-2 items-center p-2 rounded-lg text-sm ${i==c?'bg-indigo-50 font-bold':''}">${av(sid(i).name,28)}${sid(i).name.split(' ')[0]}</a>`).join('')}
+    </div>
+    <div class="flex-1 flex flex-col">
+      <div class="flex-1 p-4 space-y-2">
+        ${(S.msg[c]||[]).map(m=>`<div class="flex ${m.m?'justify-end':''}">
+          <span class="px-3 py-2 rounded-2xl text-sm max-w-[75%] ${m.m?'bg-indigo-600 text-white':'bg-slate-100'}">${m.t}</span>
+        </div>`).join('')||'<p class="text-sm text-slate-500">Say hello and suggest a time.</p>'}
+      </div>
+      <div class="p-3 border-t flex gap-2">
+        <input id="mi" data-to="${c}" class="inp" placeholder="Write a message">
+        <button class="btn p" data-act="send">Send</button>
+      </div>
+    </div>
+  </div>`:empty('No conversations yet. Message a partner from their profile.','Find partners','partners'));
+},
+
+wallet:()=>head('Credit wallet','1 credit = 1 completed session. No money involved.')+
+`<div class="card p-6 max-w-2xl mb-4 bg-gradient-to-br from-indigo-600 to-purple-600 text-white border-0">
+  <div class="text-sm opacity-80">Available balance</div>
+  <div class="text-5xl font-extrabold">${S.credits}</div>
+</div>
+<div class="card max-w-2xl divide-y">
+  ${S.tx.map(t=>`<div class="p-4 flex justify-between text-sm">
+    <div>${t.t}<div class="text-xs text-slate-400">${t.d}</div></div>
+    <b class="${t.a>0?'text-green-600':'text-rose-600'}">${t.a>0?'+':''}${t.a}</b>
+  </div>`).join('')}
+</div>`,
+
+notifications:()=>head('Notifications')+
+(S.nt.length?`<div class="card max-w-2xl divide-y">
+  ${S.nt.map(n=>`<div class="p-4 text-sm flex gap-2 items-center">${n.u?'<span class="w-2 h-2 rounded-full bg-indigo-600"></span>':'<span class="w-2"></span>'}${n.t}</div>`).join('')}
+</div>
+<button class="btn g mt-3" data-act="read">Mark all as read</button>`:empty('You are all caught up.')),
+
+settings:()=>{
+  const m=S.me;
+  return head('Settings','Update how others see you.')+
+  `<form id="sf" class="card p-5 max-w-xl space-y-3">
+    <div class="flex items-center gap-3 pb-2">
+      ${av(m.name,56)}
+      <div><b>${m.name}</b><div class="text-xs text-slate-500">Your avatar uses your initials.</div></div>
+    </div>
+    ${[['name','Name'],['college','College'],['course','Course'],['year','Year'],['bio','Bio']].map(a=>`<label class="block text-sm font-medium">${a[1]}<input name="${a[0]}" class="inp mt-1" value="${m[a[0]]}"></label>`).join('')}
+    <label class="block text-sm font-medium">Availability
+      <select name="avail" class="inp mt-1">
+        ${['Weekdays','Evenings','Weekends'].map(x=>`<option ${m.avail==x?'selected':''}>${x}</option>`).join('')}
+      </select>
+    </label>
+    <button class="btn p">Save changes</button>
+    <button type="button" class="btn g" data-act="out">Log out</button>
+  </form>`;
+}
+
+};
+
+function auth(t,b,su){
+  return `<div class="min-h-screen grid place-items-center p-5">
+    <form id="af" class="card p-7 w-full max-w-sm space-y-3">
+      <a href="#/" class="font-extrabold text-indigo-700">SkillBridge</a>
+      <h1 class="text-xl font-extrabold">${t}</h1>
+      ${su?'<input name="name" class="inp" placeholder="Full name" required><input name="college" class="inp" placeholder="College" required>':''}
+      <input type="email" name="email" class="inp" placeholder="College email" required>
+      <input type="password" name="password" class="inp" placeholder="Password" required minlength="8">
+      <button class="btn p w-full">${b}</button>
+      <p class="text-xs text-slate-500">${su?'Have an account? <a class="text-indigo-600" href="#/login">Log in</a>':'New here? <a class="text-indigo-600" href="#/signup">Sign up</a>'}</p>
+    </form>
+  </div>`;
+}
+
+function shell(page,body){
+  return `<div class="md:flex min-h-screen">
+    <aside class="md:w-56 bg-white border-b md:border-r p-3 md:sticky md:top-0 md:h-screen shrink-0">
+      <div class="flex items-center justify-between px-3 mb-2">
+        <b class="text-lg grad">SkillBridge</b>
+        <button data-act="theme" class="btn g !p-1.5" aria-label="Toggle theme">◐</button>
+      </div>
+      <nav class="nav flex md:block overflow-x-auto gap-1">
+        ${nav.map(n=>`<a href="#/${n[0]}" class="whitespace-nowrap ${page==n[0]?'on':''}">
+          ${IC[n[0]]||''}${n[1]}
+          ${n[0]=='notifications'&&unread()?` <span class="ml-auto text-[11px] bg-indigo-600 text-white rounded-full px-1.5">${unread()}</span>`:''}
+        </a>`).join('')}
+      </nav>
+    </aside>
+    <main class="flex-1 p-4 md:p-8 min-w-0 ${S.fresh?'anim':''}">${body}</main>
+  </div>`;
+}
+
+async function loadProfile(){
+  const token=localStorage.getItem("sbtoken");
+
+  if(!token){
+    S.auth=false;
+    return;
+  }
+
+  try{
+    const response=await fetch("http://localhost:5001/api/profile",{
+      headers:{
+        Authorization:`Bearer ${token}`
+      }
+    });
+
+    const result=await response.json();
+
+    if(!response.ok||!result.student){
+      localStorage.removeItem("sbtoken");
+      S.auth=false;
+      toast("Please log in again.");
+      location.hash="#/login";
+      return;
+    }
+
+    const student=result.student;
+
+    Object.assign(S.me,{
+      id:student._id,
+      name:student.name||"",
+      college:student.college||"",
+      course:student.course||"B.Tech CSE",
+      year:student.year||"2nd",
+      bio:student.bio||"",
+      level:student.level||"Beginner",
+      avail:student.avail||"Weekends",
+      teach:student.skillsToTeach||[],
+      learn:student.skillsToLearn||[],
+      credits:student.credits??10
+    });
+
+    S.credits=student.credits??10;
+    S.auth=true;
+    console.log("Profile loaded successfully");
+
+  }catch(error){
+    console.error("Profile loading failed:",error);
+    toast("Could not connect to the server.");
+  }
+}
+
+function render(){
+  const [p,a]=(location.hash.slice(2)||'').split('/');
+  const pg=p||'landing';
+  const app=$('#app');
+
+  if(['landing','login','signup'].includes(pg)){
+    app.innerHTML=V[pg]();
+    if(pg=='landing')count();
+    return;
+  }
+
+  if(!S.auth){
+    location.hash='#/login';
+    return;
+  }
+
+  if(!S.profileLoaded){
+    S.profileLoaded=true;
+    loadProfile().then(()=>render());
+    return;
+  }
+
+  if(pg=='notifications'){}
+
+  const f=V[pg]||V.dashboard;
+
+  try{
+    app.innerHTML=shell(pg=='profile'?'':pg,S.skel?SK:f(a));
+    count();
+  }catch(e){
+    console.error(e);
+    app.innerHTML=shell(pg,empty('Something went wrong loading this page. Go back to the dashboard.','Dashboard','dashboard'));
+  }
+
+  window.scrollTo(0,0);
+}
+
+function request(id,dt){
+  const s=sid(id);
+  const sk=s.teach.find(x=>S.me.learn.includes(x))||s.teach[0];
+
+  if(S.credits<1)return toast('You need at least 1 credit. Teach a session to earn one.');
+
+  S.se.unshift({
+    id:Date.now(),
+    w:s.id,
+    role:'learn',
+    skill:sk,
+    date:dt||'2026-12-20 17:00',
+    st:'Pending'
+  });
+
+  S.nt.unshift({t:`Request sent to ${s.name} for ${sk}`,u:1});
+  toast('Request sent');
+  location.hash='#/sessions';
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(!b)return;
+
+  const d=b.dataset;
+  const a=d.act;
+  const x=S.se.find(s=>s.id==d.id);
+
+  if(a=='req')openM(+d.id);
+  if(a=='cm')closeM();
+  if(a=='bk'){
+    request(+d.id,$('#bd').value);
+    closeM();
+  }
+  if(a=='theme')theme();
+  if(a=='sc')document.getElementById(d.to).scrollIntoView({behavior:'smooth'});
+
+  if(a=='report'){
+    toast('Report submitted. Our team will review this profile.');
+  }
+
+  if(a=='rm'){
+    S.me[d.k]=S.me[d.k].filter(v=>v!=d.v);
+    render();
+  }
+
+  if(a=='add'){
+    const v=$('#add-'+d.k).value;
+    if(v){
+      S.me[d.k].push(v);
+      render();
+    }
+  }
+
+  if(a=='acc'){
+    x.st='Accepted';
+    S.nt.unshift({t:`You accepted ${sid(x.w).name}'s request`,u:0});
+    toast('Accepted');
+    render();
+  }
+
+  if(a=='rej'){
+    x.st='Cancelled';
+    toast('Request closed');
+    render();
+  }
+
+  if(a=='done'){
+    x.st='Completed';
+    x.rate=+$('#r'+x.id).value;
+    const g=x.role=='teach'?1:-1;
+
+    if(g<0&&S.credits<1)return toast('Not enough credits');
+
+    S.credits+=g;
+    S.tx.unshift({
+      d:'Today',
+      t:(g>0?'Taught ':'Learned ')+x.skill+(g>0?' to ':' from ')+sid(x.w).name,
+      a:g
+    });
+
+    S.nt.unshift({t:g>0?'You earned 1 credit':'1 credit spent on '+x.skill,u:1});
+    toast('Session completed, credits updated');
+    render();
+  }
+
+  if(a=='send'){
+    const i=$('#mi');
+    if(!i.value.trim())return;
+    (S.msg[i.dataset.to]=S.msg[i.dataset.to]||[]).push({m:1,t:i.value});
+    render();
+    $('#mi').focus();
+  }
+
+  if(a=='read'){
+    S.nt.forEach(n=>n.u=0);
+    render();
+  }
+
+  if(a=='out'){
+    S.auth=false;
+    S.profileLoaded=false;
+    localStorage.removeItem('sbtoken');
+    location.hash='#/';
+  }
+});
+
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const f=e.target;
+
+  if(f.id==='af'){
+    const d=Object.fromEntries(new FormData(f));
+    const isSignup=location.hash.includes('signup');
+
+    try{
+      const response=await fetch(
+        `http://localhost:5001/api/auth/${isSignup?'signup':'login'}`,
+        {
+          method:'POST',
+          headers:{
+            'Content-Type':'application/json'
+          },
+          body:JSON.stringify(d)
+        }
+      );
+
+      const result=await response.json();
+
+      if(!response.ok){
+        alert(result.message||'Something went wrong');
+        return;
+      }
+
+      let student=result.student;
+      let token=result.token;
+
+      // Signup ke baad automatically login
+      if(isSignup){
+        const loginResponse=await fetch(
+          'http://localhost:5001/api/auth/login',
+          {
+            method:'POST',
+            headers:{
+              'Content-Type':'application/json'
+            },
+            body:JSON.stringify({
+              email:d.email,
+              password:d.password
+            })
+          }
+        );
+
+        const loginResult=await loginResponse.json();
+
+        if(!loginResponse.ok){
+          alert('Account created! Please log in.');
+          location.hash='#/login';
+          return;
+        }
+
+        student=loginResult.student;
+        token=loginResult.token;
+      }
+
+      Object.assign(S.me,student);
+      S.auth=true;
+      S.profileLoaded=false;
+      localStorage.setItem('sbtoken',token);
+
+      alert('Welcome to SkillBridge!');
+      location.hash='#/dashboard';
+
+    }catch(error){
+      alert('Backend connection failed. Check if server is running.');
+    }
+  }
+
+  if(f.id==='sf'){
+    const token=localStorage.getItem("sbtoken");
+    const formData=Object.fromEntries(new FormData(f));
+
+    try{
+      const response=await fetch("http://localhost:5001/api/profile",{
+        method:"PUT",
+        headers:{
+          "Content-Type":"application/json",
+          Authorization:`Bearer ${token}`
+        },
+        body:JSON.stringify(formData)
+      });
+
+      const result=await response.json();
+
+      if(!response.ok){
+        toast(result.message||"Profile update failed");
+        return;
+      }
+
+      const student=result.student;
+
+      Object.assign(S.me,{
+        name:student.name||"",
+        college:student.college||"",
+        course:student.course||"B.Tech CSE",
+        year:student.year||"2nd",
+        bio:student.bio||"",
+        level:student.level||"Beginner",
+        avail:student.avail||"Weekends"
+      });
+
+      toast("Profile saved successfully!");
+      render();
+
+    }catch(error){
+      console.error("Profile update failed:",error);
+      toast("Could not connect to the server.");
+    }
+  }
+});
+
+document.addEventListener('input',e=>{
+  if(e.target.id=='q'){
+    S.q=e.target.value;
+    const p=e.target.selectionStart;
+    render();
+    const q=$('#q');
+    q.focus();
+    q.setSelectionRange(p,p);
+  }
+});
+
+document.addEventListener('change',e=>{
+  const k=e.target.dataset.f;
+  if(k){
+    S.f=S.f||{};
+    S.f[k]=e.target.value;
+    render();
+  }
+});
+
+try{
+  document.documentElement.dataset.theme=localStorage.getItem('sbtheme')||'dark';
+}catch(e){
+  document.documentElement.dataset.theme='dark';
+}
+
+addEventListener('hashchange',()=>{
+  S.skel=1;
+  render();
+  setTimeout(()=>{
+    S.skel=0;
+    S.fresh=1;
+    render();
+    S.fresh=0;
+  },260);
+});
+
+render();
+</script>
+</body>
+</html>
